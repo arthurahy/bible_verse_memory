@@ -1,0 +1,662 @@
+#:import dp kivy.metrics.dp
+#:import sp kivy.metrics.sp
+#:import Window kivy.core.window.Window
+
+# -----------------------------
+# Responsive sizes (PHONE SAFE)
+# -----------------------------
+#:set BTN_H max(dp(64), Window.height * 0.085)
+#:set BTN_FONT max(sp(18), Window.height * 0.020)
+#:set BAR_H max(dp(70), Window.height * 0.09)
+#:set BAR_BTN_W max(dp(150), Window.width * 0.32)
+#:set TITLE_FONT max(sp(18), Window.height * 0.021)
+#:set SUBTITLE_FONT max(sp(16), Window.height * 0.021)
+
+<BigListButton@Button>:
+    size_hint_y: None
+    height: BTN_H
+    font_size: BTN_FONT
+
+<SmallTopButton@Button>:
+    size_hint_x: None
+    width: BAR_BTN_W
+    font_size: BTN_FONT
+    size_hint_y: None
+    height: BAR_H
+
+<MenuDrawer@ModalView>:
+    size_hint: None, None
+    width: max(dp(320), Window.width * 0.75)
+    height: max(dp(420), Window.height * 0.55)
+    auto_dismiss: True
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(10)
+
+        Label:
+            text: "MENU"
+            size_hint_y: None
+            height: dp(40)
+            font_size: TITLE_FONT
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+        
+        ScrollView:
+            do_scroll_x: False
+
+            GridLayout:
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+
+                BigListButton:
+                    text: "TMS60"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("TMS60")
+
+                BigListButton:
+                    text: "Seri I - Knowing God"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("SERI1")
+
+                BigListButton:
+                    text: "Seri II - Growing In Love"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("SERI2")
+
+                BigListButton:
+                    text: "Seri III - Growing In Faith"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("SERI3")
+
+                BigListButton:
+                    text: "Seri IV - Walk In Victory"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("SERI4")
+
+                BigListButton:
+                    text: "Seri V - Sharing Christ"
+                    on_release:
+                        root.dismiss()
+                        app.open_subtopics("SERI5")
+
+                BigListButton:
+                    text: "Bookmarks"
+                    on_release:
+                        root.dismiss()
+                        app.open_bookmarks()
+
+                BigListButton:
+                    text: "About"
+                    on_release:
+                        root.dismiss()
+                        app.open_about()
+
+                BigListButton:
+                    text: "Close App"
+                    on_release: 
+                        root.dismiss()
+                        app.confirm_exit()
+
+
+<TopBar@BoxLayout>:
+    size_hint_y: None
+    height: BAR_H
+    padding: dp(10), 0
+    spacing: dp(10)
+
+    SmallTopButton:
+        text: "< BACK"
+        on_release: app.go_back()
+
+    Label:
+        text: ""
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+
+    SmallTopButton:
+        text: "MENU"
+        on_release: app.show_menu()
+
+
+<MainScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(16)
+
+        TopBar:
+            id: topbar
+
+        AnchorLayout:
+            anchor_x: "center"
+            anchor_y: "center"
+            Label:
+                text: "TOPICAL MEMORY SYSTEM\nBahasa Indonesia"
+                font_size: max(sp(22), Window.height * 0.03)
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+
+        BigListButton:
+            text: "GO TO LAST"
+            on_release: app.go_to_last()
+
+
+<ProgramScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(16)
+
+        TopBar:
+            id: topbar
+
+        ScrollView:
+            do_scroll_x: False
+
+            GridLayout:
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+
+                BigListButton:
+                    text: "TMS 60"
+                    on_release: app.open_subtopics("TMS60")
+
+                BigListButton:
+                    text: "Seri I - Knowing God"
+                    on_release: app.open_subtopics("SERI1")
+
+                BigListButton:
+                    text: "Seri II - Growing In Love"
+                    on_release: app.open_subtopics("SERI2")
+
+                BigListButton:
+                    text: "Seri III - Growing In Faith"
+                    on_release: app.open_subtopics("SERI3")
+
+
+<BookmarksScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(16)
+
+        TopBar:
+            id: topbar
+
+        BoxLayout:
+            size_hint_y: None
+            height: max(dp(56), Window.height * 0.07)
+            spacing: dp(10)
+
+            Label:
+                text: "Bookmarks"
+                font_size: TITLE_FONT
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+            Button:
+                text: "Delete All"
+                font_size: SUBTITLE_FONT
+                size_hint_x: None
+                width: max(dp(160), Window.width * 0.30)
+                on_release:
+                    app.clear_all_bookmarks()
+                    root.refresh()
+
+        ScrollView:
+            do_scroll_x: False
+
+            GridLayout:
+                id: bookmark_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+
+
+<SubtopicScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(16)
+
+        TopBar:
+            id: topbar
+
+        Label:
+            text: root.program_title
+            font_size: TITLE_FONT
+            size_hint_y: None
+            height: max(dp(54), Window.height * 0.07)
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+
+        ScrollView:
+            do_scroll_x: False
+
+            GridLayout:
+                id: subtopic_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+
+
+<ItemListScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(16)
+
+        TopBar:
+            id: topbar
+
+        Label:
+            text: root.subtopic_title
+            font_size: TITLE_FONT
+            size_hint_y: None
+            height: max(dp(54), Window.height * 0.07)
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+
+        ScrollView:
+            do_scroll_x: False
+
+            GridLayout:
+                id: item_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+
+
+<DetailScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(10)
+
+        TopBar:
+            id: topbar
+
+        Label:
+            text: root.subtopic_title
+            font_size: SUBTITLE_FONT * app.text_scale
+            size_hint_y: None
+            height: max(dp(50), Window.height * 0.065)
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+
+        FloatLayout:
+
+            Carousel:
+                id: carousel
+                size_hint: 1, 1
+                pos_hint: {"x": 0, "y": 0}
+                min_move: 0.03
+                scroll_distance: dp(8)
+                scroll_timeout: 200
+                on_index: root.on_carousel_index(self.index)
+
+            # Bottom-right professional control group
+            BoxLayout:
+                size_hint: None, None
+                size: dp(156), dp(46)
+                pos_hint: {"right": 0.98, "y": 0.02}
+                spacing: dp(6)
+
+                Button:
+                    text: "A-"
+                    font_size: sp(20)
+                    bold: True
+                    size_hint_x: None
+                    width: dp(46)
+                    background_normal: ""
+                    background_color: (0, 0, 0, 0.55)
+                    on_release:
+                        app.text_scale = max(0.8, app.text_scale - 0.1)
+                        app.save_ui_settings()
+
+                Button:
+                    text: "A+"
+                    font_size: sp(20)
+                    bold: True
+                    size_hint_x: None
+                    width: dp(46)
+                    background_normal: ""
+                    background_color: (0, 0, 0, 0.55)
+                    on_release:
+                        app.text_scale = min(2.5, app.text_scale + 0.1)
+                        app.save_ui_settings()
+
+                Button:
+                    id: star_btn
+                    text: "☆"
+                    font_name: "assets/DejaVuSans.ttf"
+                    color: (1, 1, 1, 1)
+                    font_size: sp(22)
+                    size_hint_x: None
+                    width: dp(52)
+                    background_normal: ""
+                    background_color: (0, 0, 0, 0.55)
+                    on_release: root.toggle_star()
+
+        BoxLayout:
+            size_hint_y: None
+            height: max(dp(70), Window.height * 0.09)
+            spacing: dp(12)
+
+            BigListButton:
+                id: prev_btn
+                text: "PREV"
+                on_release: root.prev()
+
+            BigListButton:
+                id: next_btn
+                text: "NEXT"
+                on_release: root.next()
+
+
+<VerseCard>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(12)
+        spacing: dp(10)
+
+        Label:
+            text: root.item.get("title", "")
+            font_size: max(sp(22), Window.height * 0.03) * app.text_scale
+            size_hint_y: None
+            height: self.texture_size[1] + dp(14)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+
+        Label:
+            text: root.item.get("reference_raw", "")
+            font_size: max(sp(16), Window.height * 0.022) * app.text_scale
+            size_hint_y: None
+            height: self.texture_size[1] + dp(10)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+
+        ScrollView:
+            do_scroll_x: False
+            Label:
+                text: root.item.get("text", "")
+                font_size: (max(sp(20), Window.width * 0.025)) * app.text_scale
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+                halign: "left"
+                valign: "top"
+
+        Label:
+            text: root.item.get("reference_raw", "")
+            font_size: max(sp(16), Window.height * 0.022) * app.text_scale
+            size_hint_y: None
+            height: self.texture_size[1] + dp(10)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+
+
+<AboutScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(12)
+
+        TopBar:
+            id: topbar
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(14)
+
+                # ---------- HEADER CARD ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(14)
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: (0, 0, 0, 0.35)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+                    Image:
+                        source: "assets/nav_logo.png"
+                        size_hint: None, None
+                        size: dp(120), dp(120)
+                        pos_hint: {"center_x": 0.5}
+                        allow_stretch: True
+                        keep_ratio: True
+
+                    Label:
+                        text: "TOPICAL MEMORY SYSTEM (TMS) Indonesia"
+                        font_size: TITLE_FONT * app.text_scale
+                        bold: True
+                        halign: "center"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(6)
+
+                # ---------- ABOUT TEXT ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(14)
+                    spacing: dp(8)
+                    canvas.before:
+                        Color:
+                            rgba: (0, 0, 0, 0.22)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+                    Label:
+                        text: "About TMS Indonesia"
+                        font_size: TITLE_FONT * app.text_scale
+                        bold: True
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                    Label:
+                        text: 
+                            """Aplikasi ini dipersembahkan oleh Para Navigator (Salatiga, Indonesia) yang kembangkan berdasarkan metode Topical Memory System (TMS) yang telah lama dipakai oleh Para Navigator untuk membantu setiap orang percaya semakin bertumbuh dalam pengenalan kepada Tuhan Yesus Kristus, Sang Firman yang Hidup, dan senantiasa menyimpan/menghafal Firman itu dalam hati serta bersemangat untuk memuridkan orang lain.
+                            \nPara Navigator adalah organisasi nir-laba yang bermaksud untuk turut dalam menyebarkan Injil Yesus Kristus serta Kerajaan-Nya hingga mengakar ke dalam suku-suku bangsa melalui generasi-generasi rohani para pekerja yang hidup dan menjalankan pemuridan di tengah orang-orang terhilang. Kami secara global dikenal dengan nama The Navigators.
+                            \nPanggilan kami:
+                            "To Know Christ and To Make Him Known" """
+                        font_size: SUBTITLE_FONT * app.text_scale
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(10)
+
+                # ---------- MISSION VERSES ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(14)
+                    spacing: dp(8)
+                    canvas.before:
+                        Color:
+                            rgba: (0, 0, 0, 0.22)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+                    Label:
+                        text: "Ayat Misi"
+                        font_size: TITLE_FONT * app.text_scale
+                        bold: True
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                    Label:
+                        text: 
+                            """Galatia 2 : 19b - 20 
+                            Aku telah disalibkan dengan Kristus; namun aku hidup, 
+                            tetapi bukan lagi aku sendiri yang hidup, melainkan Kristus yang hidup di dalam aku. 
+                            Dan hidupku yang kuhidupi sekarang di dalam daging, 
+                            adalah hidup oleh iman dalam Anak Allah yang telah mengasihi aku dan menyerahkan diri-Nya untuk aku.(TB)"""
+                        font_size: SUBTITLE_FONT * app.text_scale
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(10)
+
+                # ---------- CONTACT ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(14)
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: (0, 0, 0, 0.22)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+                    Label:
+                        text: "Contact"
+                        font_size: TITLE_FONT * app.text_scale
+                        bold: True
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                    Label:
+                        text: 
+                            """Email: paranavigatorsalatiga@gmail.com
+                            WhatsApp (Admin): +62-813-9369-1270
+                            website global: www.navigators.org/who-we-are/"""
+                        font_size: SUBTITLE_FONT * app.text_scale
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(10)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(52)
+                        spacing: dp(10)
+
+                        Button:
+                            text: "Copy Email"
+                            font_size: (SUBTITLE_FONT - sp(1)) * app.text_scale
+                            background_normal: ""
+                            background_color: (0, 0, 0, 0.45)
+                            on_release: app.copy_email()
+
+                        Button:
+                            text: "Copy WhatsApp"
+                            font_size: (SUBTITLE_FONT - sp(1)) * app.text_scale
+                            background_normal: ""
+                            background_color: (0, 0, 0, 0.45)
+                            on_release: app.copy_wa()
+
+                # ---------- DONATION ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(14)
+                    spacing: dp(8)
+                    canvas.before:
+                        Color:
+                            rgba: (0, 0, 0, 0.22)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+                    Label:
+                        text: "Dukungan Pelayanan"
+                        font_size: TITLE_FONT * app.text_scale
+                        bold: True
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                    Label:
+                        text: 
+                            """Aplikasi ini merupakan bagian dari pelayanan kami. Jika aplikasi ini memberkati Anda, mohon untuk sebarkan kepada keluarga, teman, sahabat dan orang lain yang membutuhkan. Anda dapat juga turut mendoakan agar pengembangan aplikasi ini dapat terus berjalan dan semakin banyak orang yang diberkati. 
+                            \nJika Anda berkenan dan tergerak untuk memberi dukungan dana secara sukarela untuk pengembangan aplikasi ini, silahkan kirimkan melalui rekening pelayanan kami berikut ini (konfirmasi melalui kontak diatas):"""
+                        font_size: SUBTITLE_FONT * app.text_scale
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(10)
+
+                    # You can add donation details here later (Bank/QRIS)
+                    Label:
+                        text: "BCA 0130542450\nSWIFT / BIC : CENAIDJA atau CENAIDJAXXX\na.n Yesica Liey"""
+                        font_size: (SUBTITLE_FONT - sp(2)) * app.text_scale
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(6)
+
+                # ---------- FINAL LINE ----------
+                Label:
+                    text: "TUHAN Memberkati."
+                    font_size: (SUBTITLE_FONT - sp(2)) * app.text_scale
+                    halign: "center"
+                    valign: "middle"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1] + dp(18)
+                    color: (1, 1, 1, 0.85)
